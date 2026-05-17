@@ -1,0 +1,27 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Escape Game</title>
+  <link rel="icon" type="image/png" href="images/Heart_Neon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Redirect côté JS plutôt que meta-refresh pour la transition
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => { location.replace('page1.html'); }, 900);
+    });
+  </script>
+</head>
+<body class="page page-redirect">
+  <main class="app">
+    <section class="screen screen--active">
+      <div class="panel" style="text-align:center;gap:24px;">
+        <h1 class="title">✦ Escape Game ✦</h1>
+        <p class="subtitle">Chargement en cours…</p>
+        <a class="primary link-btn" href="page1.html">Commencer ›</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

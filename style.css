@@ -1,0 +1,542 @@
+﻿/* ===========================
+   ESCAPE GAME — style.css
+   Thème : romantique / mystérieux
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+
+/* ─── Variables ─── */
+:root {
+  --bg:        #1a0f12;
+  --surface:   #261419;
+  --card:      #321b22;
+  --border:    rgba(220,160,170,.18);
+  --gold:      #e8a8b8;
+  --gold-dim:  #b87080;
+  --rose:      #d4788a;
+  --text:      #f5e8ec;
+  --muted:     #9e7e86;
+  --success:   #7ecfa0;
+  --error:     #e07070;
+  --radius:    14px;
+  --panel-w:   min(92vw, 480px);
+  --transition: .55s cubic-bezier(.4,0,.2,1);
+}
+
+/* ─── Reset & base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  /* grain subtil */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(212,120,138,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 90%, rgba(180,80,100,.07) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+}
+
+/* ─── Transition page (fondu + légère montée) ─── */
+.page {
+  opacity: 0;
+  animation: pageIn var(--transition) forwards;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* fondu sortie (classe ajoutée par JS) */
+body.page-out {
+  animation: pageOut .4s forwards;
+  pointer-events: none;
+}
+@keyframes pageOut {
+  to { opacity: 0; transform: translateY(-14px); }
+}
+
+/* ─── Layout ─── */
+.app {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 40px;
+}
+
+.screen { width: var(--panel-w); }
+
+/* ─── Panel (carte principale) ─── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 28px 32px;
+  box-shadow: 0 8px 48px rgba(0,0,0,.55), 0 0 0 1px rgba(212,120,138,.06);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: panelFloat 6s ease-in-out infinite alternate;
+}
+@keyframes panelFloat {
+  from { box-shadow: 0 8px 48px rgba(0,0,0,.55), 0 0 0 1px rgba(212,120,138,.06); }
+  to   { box-shadow: 0 12px 60px rgba(0,0,0,.65), 0 0 30px rgba(212,120,138,.1); }
+}
+
+/* ─── Typography ─── */
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.subtitle, .story {
+  font-size: .92rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ─── Nav progress (barre en haut, injectée par JS) ─── */
+#progress-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(13,11,14,.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+#progress-nav a {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-dim);
+  color: var(--gold-dim);
+  font-size: .75rem;
+  font-family: 'Playfair Display', serif;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  transition: all .25s;
+}
+#progress-nav a.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+  font-weight: 700;
+}
+#progress-nav a.locked {
+  opacity: .25;
+  pointer-events: none;
+}
+#progress-nav a:not(.locked):hover {
+  background: var(--gold-dim);
+  color: var(--bg);
+}
+
+/* bouton mute dans la nav */
+#btn-mute {
+  background: transparent;
+  border: 1.5px solid var(--gold-dim);
+  color: var(--gold-dim);
+  border-radius: 50%;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all .2s;
+  padding: 0;
+  flex-shrink: 0;
+}
+#btn-mute svg { width: 15px; height: 15px; }
+#btn-mute:hover { background: var(--gold-dim); color: var(--bg); }
+#btn-mute.muted {
+  border-color: var(--muted);
+  color: var(--muted);
+  opacity: .55;
+}
+#btn-mute.muted:hover { background: var(--muted); color: var(--bg); opacity: 1; }
+
+/* bouton reset */
+#btn-reset {
+  position: fixed;
+  bottom: 16px; right: 16px;
+  z-index: 100;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-size: .72rem;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: all .2s;
+}
+#btn-reset:hover { border-color: var(--error); color: var(--error); }
+
+/* ─── App padding when nav present ─── */
+body.has-nav .app { padding-top: 80px; }
+
+/* ─── Inputs ─── */
+input[type="date"],
+input[type="text"] {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  font-size: .95rem;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color .2s;
+  color-scheme: dark;
+}
+input:focus { border-color: var(--gold-dim); }
+
+/* ─── Boutons ─── */
+.primary {
+  background: linear-gradient(135deg, var(--gold-dim), var(--rose));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-family: 'Playfair Display', serif;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  align-self: center;
+}
+.primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.primary:active { transform: translateY(0); filter: brightness(.95); }
+
+.link-btn {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* ─── Messages de retour ─── */
+.message {
+  min-height: 1.4em;
+  text-align: center;
+  font-size: .88rem;
+  font-style: italic;
+  transition: all .3s;
+}
+.message.success { color: var(--success); }
+.message.error   { color: var(--error); }
+
+/* ─── Feedback flash (overlay) ─── */
+#flash-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  opacity: 0;
+}
+#flash-overlay.flash-success {
+  animation: flashSuccess .7s forwards;
+  background: radial-gradient(circle at center, rgba(111,207,140,.18), transparent 70%);
+}
+#flash-overlay.flash-error {
+  animation: flashError .5s forwards;
+  background: radial-gradient(circle at center, rgba(224,112,112,.18), transparent 70%);
+}
+@keyframes flashSuccess {
+  0%  { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; }
+}
+@keyframes flashError {
+  0%  { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; }
+}
+
+/* ─── Page 1 : formulaire date ─── */
+.form { display: flex; flex-direction: column; gap: 12px; }
+
+/* ─── Page 2 : drag & drop photos ─── */
+.sortable {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: grab;
+  transition: border-color .3s, box-shadow .3s, transform .15s;
+  background: var(--card);
+  aspect-ratio: 1;
+  touch-action: none;
+}
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.card .index {
+  position: absolute;
+  top: 4px; left: 6px;
+  background: rgba(0,0,0,.65);
+  color: var(--gold);
+  font-size: .7rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 1px 5px;
+  line-height: 1.4;
+}
+.card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+  transform: scale(1.04);
+}
+.card.correct  { border-color: var(--success); }
+.card.wrong    { border-color: var(--error); }
+.card.dragging { opacity: .4; transform: scale(.95); }
+
+/* ─── Page 3 : nains ─── */
+.code-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.code-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color .2s, transform .15s;
+  aspect-ratio: 1;
+  position: relative;
+}
+.code-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.code-card:hover { transform: scale(1.05); border-color: var(--gold-dim); }
+.code-card.solved {
+  border-color: var(--success);
+  pointer-events: none;
+}
+/* coche de réussite */
+.code-card .check-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(111,207,140,.25);
+  font-size: 1.6rem;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.code-card.solved .check-mark { opacity: 1; }
+
+/* animation pop nain trouvé */
+@keyframes dwarfFound {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  70%  { transform: scale(.95); }
+  100% { transform: scale(1); }
+}
+.code-card.just-found { animation: dwarfFound .5s ease; }
+
+.code-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.code-panel .label {
+  font-size: .82rem;
+  color: var(--muted);
+  text-align: center;
+}
+.code-panel[hidden] { display: none; }
+
+/* ─── Page 4 : finale ─── */
+.final {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.final-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: finalReveal 1.2s ease forwards;
+}
+@keyframes finalReveal {
+  from { opacity: 0; transform: scale(.92) translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+.final-content .hearts {
+  font-size: 2.5rem;
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+.final-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem,6vw,2.2rem);
+  color: var(--gold);
+}
+.final-content p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 340px;
+}
+
+/* ─── Page redirect ─── */
+.page-redirect .panel { text-align: center; }
+
+/* ─── Page 5 — Image plein écran + overlay romantique ─── */
+.page5 {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.page5-bg {
+  position: fixed;
+  top: 57px; /* hauteur du bandeau nav */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('images/TrouvePrincesse.jpg') center center / contain no-repeat, #0a0508;
+  z-index: 0;
+}
+.page5-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(26,10,16,.88) 0%,
+    rgba(26,10,16,.55) 30%,
+    rgba(26,10,16,.1) 65%,
+    transparent 100%
+  );
+}
+.page5-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 32px;
+  margin-left: max(24px, calc(50vw - 680px));
+  width: min(340px, 40vw);
+  text-align: left;
+  margin-top: 57px; /* pousser sous le bandeau */
+  animation: finalReveal 1.4s ease forwards;
+}
+.page5-overlay .hearts {
+  font-size: 2.4rem;
+  animation: heartbeat 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(212,120,138,.7));
+}
+.page5-overlay h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--text);
+  text-shadow: 0 2px 20px rgba(0,0,0,.9);
+  line-height: 1.2;
+}
+.page5-overlay .kiss-msg {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(.95rem, 3vw, 1.1rem);
+  color: var(--gold);
+  text-shadow: 0 2px 16px rgba(0,0,0,.7);
+  opacity: 0;
+  animation: fadeInMsg 1s ease .9s forwards;
+}
+@keyframes fadeInMsg {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Bouton continuer avec état grisé */
+.btn-continue {
+  background: linear-gradient(135deg, var(--gold-dim), var(--rose));
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 36px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .35s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-continue:disabled {
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.25);
+  cursor: not-allowed;
+  border: 1px solid rgba(255,255,255,.1);
+}
+.btn-continue:not(:disabled):hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(212,120,138,.5);
+}
+
+/* Anneau compte à rebours — entièrement invisible */
+.countdown-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.countdown-ring svg        { display: none; }
+.countdown-ring.counting svg { display: none; }
+.countdown-num             { display: none; }
+.countdown-ring.counting .countdown-num { display: none; }
+
+/* ─── Confetti (canvas fixé) ─── */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 380px) {
+  .panel { padding: 24px 16px 22px; }
+  .code-grid { grid-template-columns: repeat(3, 1fr); }
+  .sortable  { grid-template-columns: repeat(3, 1fr); }
+}

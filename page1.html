@@ -1,0 +1,34 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Escape Game — Énigme 1</title>
+  <link rel="icon" type="image/png" href="images/Heart_Neon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page page1">
+  <main class="app" aria-live="polite">
+    <section id="page1" class="screen screen--active" aria-label="Énigme 1">
+      <div class="panel">
+
+        <!-- 📸 IMAGE ICI (optionnel) :
+             Ajoute une image en haut du panel, par exemple :
+             <img src="images/page1-hint.jpg" alt="Un indice" style="width:100%;border-radius:8px;" />
+        -->
+
+        <h1 class="title">Une des plus belles journées de ma vie…</h1>
+        <p class="story">Tu avais les yeux si… émerveillés… toute la journée…</p>
+
+        <form id="dateForm" class="form" autocomplete="off">
+          <input id="dateInput" name="dateInput" type="date" required />
+          <button type="submit" class="primary">Valider ›</button>
+          <p id="dateMessage" class="message" role="status"></p>
+        </form>
+
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

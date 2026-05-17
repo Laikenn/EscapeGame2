@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Escape Game — Énigme 2</title>
+  <link rel="icon" type="image/png" href="images/Heart_Neon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page page2">
+  <main class="app" aria-live="polite">
+    <section id="page2" class="screen screen--active" aria-label="Énigme 2">
+      <div class="panel">
+
+        <h2 class="title">Dans quel ordre on les a faites déjà…?</h2>
+        <p class="subtitle">Touche deux images pour les échanger</p>
+
+        <!-- Le data-id correspond à l'identifiant attendu pour chaque position.
+             Modifie les data-id ET le tableau CORRECT_ORDER dans script.js
+             pour que les deux soient cohérents. -->
+        <div id="sortable" class="sortable" role="list">
+          <div class="card" draggable="true" data-id="img5" role="listitem">
+            <span class="index">1</span>
+            <img src="images/img1.jpg" alt="Image 1" />
+          </div>
+          <div class="card" draggable="true" data-id="img9" role="listitem">
+            <span class="index">2</span>
+            <img src="images/img2.jpg" alt="Image 2" />
+          </div>
+          <div class="card" draggable="true" data-id="img7" role="listitem">
+            <span class="index">3</span>
+            <img src="images/img3.jpg" alt="Image 3" />
+          </div>
+          <div class="card" draggable="true" data-id="img8" role="listitem">
+            <span class="index">4</span>
+            <img src="images/img4.jpg" alt="Image 4" />
+          </div>
+          <div class="card" draggable="true" data-id="img2" role="listitem">
+            <span class="index">5</span>
+            <img src="images/img5.jpg" alt="Image 5" />
+          </div>
+          <div class="card" draggable="true" data-id="img11" role="listitem">
+            <span class="index">6</span>
+            <img src="images/img6.jpg" alt="Image 6" />
+          </div>
+          <div class="card" draggable="true" data-id="img10" role="listitem">
+            <span class="index">7</span>
+            <img src="images/img7.jpg" alt="Image 7" />
+          </div>
+          <div class="card" draggable="true" data-id="img1" role="listitem">
+            <span class="index">8</span>
+            <img src="images/img8.jpg" alt="Image 8" />
+          </div>
+          <div class="card" draggable="true" data-id="img3" role="listitem">
+            <span class="index">9</span>
+            <img src="images/img9.jpg" alt="Image 9" />
+          </div>
+          <div class="card" draggable="true" data-id="img4" role="listitem">
+            <span class="index">10</span>
+            <img src="images/img10.jpg" alt="Image 10" />
+          </div>
+          <div class="card" draggable="true" data-id="img6" role="listitem">
+            <span class="index">11</span>
+            <img src="images/img11.jpg" alt="Image 11" />
+          </div>
+        </div>
+
+        <button id="orderValidate" class="primary">Valider l'ordre ›</button>
+        <p id="orderMessage" class="message" role="status"></p>
+
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

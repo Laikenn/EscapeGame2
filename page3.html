@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Escape Game — Énigme 3</title>
+  <link rel="icon" type="image/png" href="images/Heart_Neon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page page3">
+  <main class="app" aria-live="polite">
+    <section id="page3" class="screen screen--active" aria-label="Énigme 3">
+      <div class="panel">
+
+        <h2 class="title">Comment ils s'appellent déjà…?</h2>
+
+        <div id="codeGrid" class="code-grid">
+          <button class="code-card" data-id="Prof" type="button">
+            <img src="images/code1.jpg" alt="Nain 1" />
+          </button>
+          <button class="code-card" data-id="Timide" type="button">
+            <img src="images/code2.jpg" alt="Nain 2" />
+          </button>
+          <button class="code-card" data-id="Dormeur" type="button">
+            <img src="images/code3.jpg" alt="Nain 3" />
+          </button>
+          <button class="code-card" data-id="Atchoum" type="button">
+            <img src="images/code4.jpg" alt="Nain 4" />
+          </button>
+          <button class="code-card" data-id="Joyeux" type="button">
+            <img src="images/code5.jpg" alt="Nain 5" />
+          </button>
+          <button class="code-card" data-id="Simplet" type="button">
+            <img src="images/code6.jpg" alt="Nain 6" />
+          </button>
+          <button class="code-card" data-id="Grincheux" type="button">
+            <img src="images/code7.jpg" alt="Nain 7" />
+          </button>
+        </div>
+
+        <div id="codePanel" class="code-panel" hidden>
+          <p class="label">Nom du nain sélectionné</p>
+          <input id="codeInput" type="text" placeholder="Entre le nom…" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <button id="codeValidate" class="primary">Valider ›</button>
+          <p id="codeMessage" class="message" role="status"></p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
